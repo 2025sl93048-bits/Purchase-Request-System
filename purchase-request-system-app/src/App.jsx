@@ -9,6 +9,7 @@ function App() {
 
   return (
     <>
+    <Div>Purchase Request System </Div>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
