@@ -107,7 +107,7 @@ export default function Reports() {
                   <td style={styles.td}>{r.purchasePlan?.bomItem?.materialName}</td>
                   <td style={styles.td}>{r.purchasePlan?.bomItem?.order?.orderNumber}</td>
                   <td style={styles.td}><span style={badge(r.status)}>{r.status}</span></td>
-                  <td style={styles.td}>{r.reviewedBy?.username || '-'}</td>
+                  <td style={styles.td}>{r.reviewedBy?.fullName || r.reviewedBy?.email || '-'}</td>
                   <td style={styles.td}>{r.financeRemarks || '-'}</td>
                 </tr>
               ))}

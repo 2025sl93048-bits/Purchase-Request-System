@@ -50,7 +50,7 @@ export default function Status() {
                 <td style={styles.td}>{r.requestNumber}</td>
                 <td style={styles.td}>{r.purchasePlan?.bomItem?.materialName}</td>
                 <td style={styles.td}>{r.purchasePlan?.bomItem?.order?.orderNumber}</td>
-                <td style={styles.td}>{r.raisedBy?.username}</td>
+                <td style={styles.td}>{r.raisedBy?.fullName || r.raisedBy?.email}</td>
                 <td style={styles.td}><span style={badge(r.status)}>{r.status}</span></td>
                 <td style={styles.td}>{r.financeRemarks || '-'}</td>
                 <td style={styles.td}>{(r.reviewedAt || r.raisedAt)?.substring(0, 16)}</td>

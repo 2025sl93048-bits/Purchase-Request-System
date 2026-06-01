@@ -1,6 +1,7 @@
 package com.bits.fsad.purchase_request_system.entity;
 
 import com.bits.fsad.purchase_request_system.enums.DepartmentType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -14,15 +15,13 @@ public class User {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private String username;
+    private String email;
 
+    @JsonIgnore
     @Column(nullable = false)
     private String password;
 
     private String fullName;
-
-    @Column(unique = true)
-    private String email;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

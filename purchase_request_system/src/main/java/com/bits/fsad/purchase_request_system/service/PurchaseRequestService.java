@@ -19,10 +19,10 @@ public class PurchaseRequestService {
     private final PurchasePlanRepository purchasePlanRepository;
     private final UserRepository userRepository;
 
-    public PurchaseRequest raiseRequest(Long planId, String username) {
+    public PurchaseRequest raiseRequest(Long planId, String email) {
         PurchasePlan plan = purchasePlanRepository.findById(planId)
                 .orElseThrow(() -> new RuntimeException("Purchase plan not found"));
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         PurchaseRequest pr = new PurchaseRequest();
@@ -33,10 +33,10 @@ public class PurchaseRequestService {
         return purchaseRequestRepository.save(pr);
     }
 
-    public PurchaseRequest processApproval(ApprovalRequest req, String username) {
+    public PurchaseRequest processApproval(ApprovalRequest req, String email) {
         PurchaseRequest pr = purchaseRequestRepository.findById(req.getPurchaseRequestId())
                 .orElseThrow(() -> new RuntimeException("Purchase request not found"));
-        User reviewer = userRepository.findByUsername(username)
+        User reviewer = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         pr.setReviewedBy(reviewer);

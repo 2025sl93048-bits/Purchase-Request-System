@@ -32,7 +32,7 @@ export default function Dashboard() {
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.heading}>Welcome, {user?.username}</h2>
+      <h2 style={styles.heading}>Welcome, {user?.fullName || user?.email}</h2>
       <p style={styles.sub}>Department: <strong>{user?.department}</strong></p>
       <div style={styles.grid}>
         {modules.map(m => (

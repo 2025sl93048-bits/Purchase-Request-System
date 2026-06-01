@@ -30,7 +30,7 @@ export default function Navbar() {
       </div>
       {user && (
         <div style={styles.right}>
-          <span style={styles.userInfo}>{user.username} ({user.department})</span>
+          <span style={styles.userInfo}>{user.fullName || user.email} ({user.department})</span>
           <button onClick={handleLogout} style={styles.btn}>Logout</button>
         </div>
       )}

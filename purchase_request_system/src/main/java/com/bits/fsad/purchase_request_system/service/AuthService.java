@@ -19,17 +19,13 @@ public class AuthService {
     private final JwtUtils jwtUtils;
 
     public String register(RegisterRequest req) {
-        if (userRepository.existsByUsername(req.getUsername())) {
-            throw new RuntimeException("Username already taken");
-        }
         if (userRepository.existsByEmail(req.getEmail())) {
             throw new RuntimeException("Email already registered");
         }
         User user = new User();
-        user.setUsername(req.getUsername());
+        user.setEmail(req.getEmail());
         user.setPassword(passwordEncoder.encode(req.getPassword()));
         user.setFullName(req.getFullName());
-        user.setEmail(req.getEmail());
         user.setDepartment(req.getDepartment());
         userRepository.save(user);
         return "User registered successfully";
@@ -37,10 +33,10 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest req) {
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(req.getUsername(), req.getPassword()));
-        User user = userRepository.findByUsername(req.getUsername())
+                new UsernamePasswordAuthenticationToken(req.getEmail(), req.getPassword()));
+        User user = userRepository.findByEmail(req.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        String token = jwtUtils.generateToken(req.getUsername());
-        return new AuthResponse(token, user.getUsername(), user.getDepartment());
+        String token = jwtUtils.generateToken(req.getEmail());
+        return new AuthResponse(token, user.getEmail(), user.getFullName(), user.getDepartment());
     }
 }

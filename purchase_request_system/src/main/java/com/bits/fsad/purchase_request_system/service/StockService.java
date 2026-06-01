@@ -17,10 +17,10 @@ public class StockService {
     private final BomItemRepository bomItemRepository;
     private final UserRepository userRepository;
 
-    public StockItem updateStock(StockMatchRequest req, String username) {
+    public StockItem updateStock(StockMatchRequest req, String email) {
         BomItem bomItem = bomItemRepository.findById(req.getBomItemId())
                 .orElseThrow(() -> new RuntimeException("BOM item not found"));
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         StockItem stock = stockItemRepository.findByBomItemId(req.getBomItemId())

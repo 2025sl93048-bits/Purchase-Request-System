@@ -5,17 +5,17 @@ import { useAuth } from '../context/AuthContext';
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     try {
-      await login(form.username, form.password);
+      await login(form.email, form.password);
       navigate('/dashboard');
     } catch {
-      setError('Invalid username or password');
+      setError('Invalid email or password');
     }
   };
 
@@ -26,9 +26,9 @@ export default function Login() {
         <h3 style={styles.sub}>Sign In</h3>
         {error && <p style={styles.error}>{error}</p>}
         <form onSubmit={handleSubmit}>
-          <label style={styles.label}>Username</label>
-          <input style={styles.input} value={form.username}
-            onChange={e => setForm({ ...form, username: e.target.value })} required />
+          <label style={styles.label}>Email</label>
+          <input style={styles.input} type="email" value={form.email}
+            onChange={e => setForm({ ...form, email: e.target.value })} required />
           <label style={styles.label}>Password</label>
           <input style={styles.input} type="password" value={form.password}
             onChange={e => setForm({ ...form, password: e.target.value })} required />

@@ -7,7 +7,7 @@ const DEPARTMENTS = ['PRODUCTION', 'WAREHOUSE', 'PURCHASE', 'FINANCE'];
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: '', password: '', fullName: '', email: '', department: 'PRODUCTION' });
+  const [form, setForm] = useState({ fullName: '', email: '', password: '', department: 'PRODUCTION' });
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
@@ -27,13 +27,12 @@ export default function Register() {
         <h2 style={styles.title}>Register</h2>
         {error && <p style={styles.error}>{error}</p>}
         <form onSubmit={handleSubmit}>
-          {['fullName', 'username', 'email'].map(field => (
-            <div key={field}>
-              <label style={styles.label}>{field === 'fullName' ? 'Full Name' : field.charAt(0).toUpperCase() + field.slice(1)}</label>
-              <input style={styles.input} value={form[field]}
-                onChange={e => setForm({ ...form, [field]: e.target.value })} required />
-            </div>
-          ))}
+          <label style={styles.label}>Full Name</label>
+          <input style={styles.input} value={form.fullName}
+            onChange={e => setForm({ ...form, fullName: e.target.value })} required />
+          <label style={styles.label}>Email</label>
+          <input style={styles.input} type="email" value={form.email}
+            onChange={e => setForm({ ...form, email: e.target.value })} required />
           <label style={styles.label}>Password</label>
           <input style={styles.input} type="password" value={form.password}
             onChange={e => setForm({ ...form, password: e.target.value })} required />

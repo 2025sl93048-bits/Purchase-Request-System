@@ -16,10 +16,10 @@ public class BomService {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
 
-    public BomItem addBomItem(BomItemRequest req, String username) {
+    public BomItem addBomItem(BomItemRequest req, String email) {
         Order order = orderRepository.findById(req.getOrderId())
                 .orElseThrow(() -> new RuntimeException("Order not found"));
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         BomItem item = new BomItem();

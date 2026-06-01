@@ -18,10 +18,10 @@ public class PurchasePlanService {
     private final BomItemRepository bomItemRepository;
     private final UserRepository userRepository;
 
-    public PurchasePlan createPlan(PurchasePlanRequest req, String username) {
+    public PurchasePlan createPlan(PurchasePlanRequest req, String email) {
         BomItem bomItem = bomItemRepository.findById(req.getBomItemId())
                 .orElseThrow(() -> new RuntimeException("BOM item not found"));
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         PurchasePlan plan = new PurchasePlan();

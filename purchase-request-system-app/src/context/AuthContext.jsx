@@ -9,11 +9,12 @@ export function AuthProvider({ children }) {
     return saved ? JSON.parse(saved) : null;
   });
 
-  const login = async (username, password) => {
-    const { data } = await api.post('/auth/login', { username, password });
+  const login = async (email, password) => {
+    const { data } = await api.post('/auth/login', { email, password });
     localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify({ username: data.username, department: data.department }));
-    setUser({ username: data.username, department: data.department });
+    const profile = { email: data.email, fullName: data.fullName, department: data.department };
+    localStorage.setItem('user', JSON.stringify(profile));
+    setUser(profile);
     return data.department;
   };
 
