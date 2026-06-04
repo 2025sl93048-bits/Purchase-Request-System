@@ -8,24 +8,24 @@
 
  :: Spring Boot ::                (v4.0.6)
 
-2026-06-01T20:18:20.319+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] c.b.f.p.PurchaseRequestSystemApplication : Starting PurchaseRequestSystemApplication using Java 21.0.11 with PID 19769 (/Users/I578486/Desktop/MTech/2SEM/FSAD/Assignment/Purchase-Request-System/purchase_request_system/target/classes started by I578486 in /Users/I578486/Desktop/MTech/2SEM/FSAD/Assignment/Purchase-Request-System/purchase_request_system)
-2026-06-01T20:18:20.320+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] c.b.f.p.PurchaseRequestSystemApplication : No active profile set, falling back to 1 default profile: "default"
-2026-06-01T20:18:20.337+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-06-01T20:18:20.337+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-06-01T20:18:20.567+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-01T20:18:20.587+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 6 JPA repository interfaces.
-2026-06-01T20:18:20.762+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
-2026-06-01T20:18:20.768+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-06-01T20:18:20.768+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
-2026-06-01T20:18:20.779+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 442 ms
-2026-06-01T20:18:20.825+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-06-01T20:18:20.848+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
-2026-06-01T20:18:20.983+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-06-01T20:18:20.994+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-06-01T20:18:21.094+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@621668d9
-2026-06-01T20:18:21.094+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-06-01T20:18:21.128+05:30  WARN 19769 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-06-01T20:18:21.133+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-06-04T21:23:45.007+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] c.b.f.p.PurchaseRequestSystemApplication : Starting PurchaseRequestSystemApplication using Java 21.0.11 with PID 32976 (/Users/I578481/Documents/BITS/sem2/fsad/Purchase-Request-System/purchase_request_system/target/classes started by I578481 in /Users/I578481/Documents/BITS/sem2/fsad/Purchase-Request-System/purchase_request_system)
+2026-06-04T21:23:45.009+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] c.b.f.p.PurchaseRequestSystemApplication : No active profile set, falling back to 1 default profile: "default"
+2026-06-04T21:23:45.034+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-06-04T21:23:45.034+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-06-04T21:23:45.416+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-04T21:23:45.462+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 6 JPA repository interfaces.
+2026-06-04T21:23:45.807+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-06-04T21:23:45.816+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-04T21:23:45.816+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-04T21:23:45.838+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 802 ms
+2026-06-04T21:23:45.925+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-04T21:23:45.958+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-06-04T21:23:46.216+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-04T21:23:46.236+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-04T21:23:46.390+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2ad26b1a
+2026-06-04T21:23:46.391+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-04T21:23:46.442+05:30  WARN 32976 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-04T21:23:46.453+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:mysql://localhost:3306/purchase_request_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
@@ -37,13 +37,12 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-06-01T20:18:21.474+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-06-01T20:18:21.514+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-01T20:18:21.535+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-06-01T20:18:21.636+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
-2026-06-01T20:18:21.650+05:30  WARN 19769 --- [purchase_request_system] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-06-01T20:18:21.813+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2026-06-01T20:18:21.816+05:30  INFO 19769 --- [purchase_request_system] [  restartedMain] c.b.f.p.PurchaseRequestSystemApplication : Started PurchaseRequestSystemApplication in 1.713 seconds (process running for 1.9)
+2026-06-04T21:23:47.078+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-04T21:23:47.141+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-04T21:23:47.178+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-04T21:23:47.366+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2026-06-04T21:23:47.666+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-06-04T21:23:47.669+05:30  INFO 32976 --- [purchase_request_system] [  restartedMain] c.b.f.p.PurchaseRequestSystemApplication : Started PurchaseRequestSystemApplication in 3.09 seconds (process running for 3.422)
 Hibernate: 
     select
         count(*) 
@@ -59,9 +58,9 @@ Hibernate:
         count(*) 
     from
         bom_items bi1_0
-2026-06-01T20:18:23.366+05:30  INFO 19769 --- [purchase_request_system] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-06-01T20:18:23.366+05:30  INFO 19769 --- [purchase_request_system] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-06-01T20:18:23.367+05:30  INFO 19769 --- [purchase_request_system] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-06-04T21:23:48.201+05:30  INFO 32976 --- [purchase_request_system] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-04T21:23:48.201+05:30  INFO 32976 --- [purchase_request_system] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-04T21:23:48.202+05:30  INFO 32976 --- [purchase_request_system] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
 Hibernate: 
     select
         u1_0.id,
@@ -108,26 +107,15 @@ Hibernate:
         u1_0.email=?
 Hibernate: 
     select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
     from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
+        stock_items si1_0
 Hibernate: 
     select
         o1_0.id,
@@ -153,6 +141,64 @@ Hibernate:
         bi1_0.unit 
     from
         bom_items bi1_0
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
 Hibernate: 
     select
         u1_0.id,
@@ -194,260 +240,70 @@ Hibernate:
         o1_0.id=?
 Hibernate: 
     select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
         bi1_0.id,
-        bi1_0.created_by,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
         bi1_0.deadline,
         bi1_0.material_code,
         bi1_0.material_name,
         bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
         bi1_0.unit 
     from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
         orders o1_0 
+            on o1_0.id=bi1_0.order_id 
     where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
+        bi1_0.id=?
 Hibernate: 
     select
         bi1_0.id,
-        bi1_0.created_by,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
         bi1_0.deadline,
         bi1_0.material_code,
         bi1_0.material_name,
         bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
         bi1_0.unit 
     from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
         orders o1_0 
+            on o1_0.id=bi1_0.order_id 
     where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
+        bi1_0.id=?
 Hibernate: 
     select
         u1_0.id,
@@ -484,86 +340,6 @@ Hibernate:
         u1_0.email=?
 Hibernate: 
     select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
         u1_0.id,
         u1_0.department,
         u1_0.email,
@@ -575,139 +351,15 @@ Hibernate:
         u1_0.email=?
 Hibernate: 
     select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
     from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
+        stock_items si1_0
 Hibernate: 
     select
         bi1_0.id,
@@ -748,140 +400,51 @@ Hibernate:
         o1_0.id=?
 Hibernate: 
     select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        count(*) 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    where
-        pp1_0.status=?
-Hibernate: 
-    select
         bi1_0.id,
-        bi1_0.created_by,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
         bi1_0.deadline,
         bi1_0.material_code,
         bi1_0.material_name,
         bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
         bi1_0.unit 
     from
         bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
     where
-        bi1_0.status=?
+        bi1_0.id=?
 Hibernate: 
     select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
     from
-        purchase_requests pr1_0 
+        orders o1_0 
     where
-        pr1_0.status=?
+        o1_0.id=?
 Hibernate: 
     select
         u1_0.id,
@@ -895,8 +458,641 @@ Hibernate:
         u1_0.id=?
 Hibernate: 
     select
-        pp1_0.id,
-        pp1_0.bom_item_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        bi1_0.id,
+        bi1_0.created_by,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0
+Hibernate: 
+    select
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
+    from
+        stock_items si1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        bi1_0.id,
+        bi1_0.created_by,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status 
+    from
+        orders o1_0 
+    where
+        o1_0.id=?
+Hibernate: 
+    select
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
+    from
+        stock_items si1_0
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
+    from
+        stock_items si1_0 
+    where
+        si1_0.bom_item_id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -918,21 +1114,19 @@ Hibernate:
         bi1_0.required_qty,
         bi1_0.status,
         bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        ub1_0.id,
+        ub1_0.department,
+        ub1_0.email,
+        ub1_0.full_name,
+        ub1_0.password 
     from
-        purchase_plans pp1_0 
+        stock_items si1_0 
     join
         bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
+            on bi1_0.id=si1_0.bom_item_id 
     left join
         users cb1_0 
             on cb1_0.id=bi1_0.created_by 
@@ -940,410 +1134,22 @@ Hibernate:
         orders o1_0 
             on o1_0.id=bi1_0.order_id 
     left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
+        users ub1_0 
+            on ub1_0.id=si1_0.updated_by 
     where
-        pp1_0.id=?
+        si1_0.id=?
 Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
+    update
+        stock_items 
+    set
+        available_stock=?,
+        bom_item_id=?,
+        remarks=?,
+        shortfall=?,
+        updated_at=?,
+        updated_by=? 
     where
-        bi1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
+        id=?
 Hibernate: 
     select
         u1_0.id,
@@ -1357,69 +1163,15 @@ Hibernate:
         u1_0.email=?
 Hibernate: 
     select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
     from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    where
-        pp1_0.status=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    where
-        bi1_0.status=?
+        stock_items si1_0
 Hibernate: 
     select
         bi1_0.id,
@@ -1466,45 +1218,6 @@ Hibernate:
         u1_0.id=?
 Hibernate: 
     select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -1536,20 +1249,6 @@ Hibernate:
             on o1_0.id=bi1_0.order_id 
     where
         bi1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
 Hibernate: 
     select
         bi1_0.id,
@@ -1596,18 +1295,26 @@ Hibernate:
         u1_0.email=?
 Hibernate: 
     select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
     from
-        orders o1_0 
+        users u1_0 
     where
-        o1_0.id=?
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
 Hibernate: 
     select
         bi1_0.id,
@@ -1621,6 +1328,50 @@ Hibernate:
         bi1_0.unit 
     from
         bom_items bi1_0
+Hibernate: 
+    select
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
+    from
+        stock_items si1_0
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
 Hibernate: 
     select
         pp1_0.id,
@@ -1635,732 +1386,6 @@ Hibernate:
         purchase_plans pp1_0
 Hibernate: 
     select
-        count(*) 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    where
-        bi1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    where
-        pp1_0.status=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
         u1_0.id,
         u1_0.department,
         u1_0.email,
@@ -2444,50 +1469,6 @@ Hibernate:
         o1_0.id=?
 Hibernate: 
     select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
         o1_0.id,
         o1_0.customer_name,
         o1_0.delivery_date,
@@ -2502,218 +1483,6 @@ Hibernate:
         o1_0.id=?
 Hibernate: 
     select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
         u1_0.id,
         u1_0.department,
         u1_0.email,
@@ -2722,72 +1491,73 @@ Hibernate:
     from
         users u1_0 
     where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    where
-        pp1_0.status=?
+        u1_0.id=?
 Hibernate: 
     select
         bi1_0.id,
-        bi1_0.created_by,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
         bi1_0.deadline,
         bi1_0.material_code,
         bi1_0.material_name,
         bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
         bi1_0.unit 
     from
         bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
     where
-        bi1_0.status=?
+        bi1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
 Hibernate: 
     select
         bi1_0.id,
@@ -2831,7 +1601,86 @@ Hibernate:
     from
         users u1_0 
     where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        bi1_0.id,
+        bi1_0.created_by,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0
+Hibernate: 
+    select
+        si1_0.id,
+        si1_0.available_stock,
+        si1_0.bom_item_id,
+        si1_0.remarks,
+        si1_0.shortfall,
+        si1_0.updated_at,
+        si1_0.updated_by 
+    from
+        stock_items si1_0
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
         u1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
+    left join
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
+        orders o1_0 
+            on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
 Hibernate: 
     select
         u1_0.id,
@@ -2917,20 +1766,6 @@ Hibernate:
         bi1_0.id=?
 Hibernate: 
     select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -2962,1602 +1797,6 @@ Hibernate:
             on o1_0.id=bi1_0.order_id 
     where
         bi1_0.id=?
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        count(*) 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    where
-        bi1_0.status=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    where
-        pp1_0.status=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    join
-        bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        purchase_plans pp1_0
-Hibernate: 
-    select
-        count(*) 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
-        pp1_0.created_at,
-        pp1_0.created_by,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
-    from
-        purchase_plans pp1_0 
-    where
-        pp1_0.status=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    where
-        bi1_0.status=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        bi1_0.id,
-        cb1_0.id,
-        cb1_0.department,
-        cb1_0.email,
-        cb1_0.full_name,
-        cb1_0.password,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0 
-    left join
-        users cb1_0 
-            on cb1_0.id=bi1_0.created_by 
-    join
-        orders o1_0 
-            on o1_0.id=bi1_0.order_id 
-    where
-        bi1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
 Hibernate: 
     select
         o1_0.id,
@@ -4586,43 +1825,6 @@ Hibernate:
         purchase_plans pp1_0
 Hibernate: 
     select
-        count(*) 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0 
-    where
-        pr1_0.status=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -4643,33 +1845,17 @@ Hibernate:
         o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
+        bi1_0.unit 
     from
-        purchase_plans pp1_0 
-    join
         bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
     left join
         users cb1_0 
             on cb1_0.id=bi1_0.created_by 
     join
         orders o1_0 
             on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
     where
-        pp1_0.id=?
+        bi1_0.id=?
 Hibernate: 
     select
         u1_0.id,
@@ -4683,19 +1869,6 @@ Hibernate:
         u1_0.id=?
 Hibernate: 
     select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        pp1_0.id,
-        pp1_0.bom_item_id,
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -4716,54 +1889,30 @@ Hibernate:
         o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
+        bi1_0.unit 
     from
-        purchase_plans pp1_0 
-    join
         bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
     left join
         users cb1_0 
             on cb1_0.id=bi1_0.created_by 
     join
         orders o1_0 
             on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
     where
-        pp1_0.id=?
+        bi1_0.id=?
 Hibernate: 
     select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
     from
-        purchase_requests pr1_0 
+        users u1_0 
     where
-        pr1_0.status=?
+        u1_0.email=?
 Hibernate: 
     select
-        pp1_0.id,
-        pp1_0.bom_item_id,
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -4784,54 +1933,60 @@ Hibernate:
         o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
+        bi1_0.unit 
     from
-        purchase_plans pp1_0 
-    join
         bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
     left join
         users cb1_0 
             on cb1_0.id=bi1_0.created_by 
     join
         orders o1_0 
             on o1_0.id=bi1_0.order_id 
-    left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
     where
-        pp1_0.id=?
+        bi1_0.id=?
 Hibernate: 
     select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
     from
-        purchase_requests pr1_0 
+        users u1_0 
     where
-        pr1_0.status=?
+        u1_0.email=?
+Hibernate: 
+    insert 
+    into
+        purchase_plans
+        (bom_item_id, created_at, created_by, planned_qty, remarks, status, supplier) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
 Hibernate: 
     select
         pp1_0.id,
         pp1_0.bom_item_id,
+        pp1_0.created_at,
+        pp1_0.created_by,
+        pp1_0.planned_qty,
+        pp1_0.remarks,
+        pp1_0.status,
+        pp1_0.supplier 
+    from
+        purchase_plans pp1_0
+Hibernate: 
+    select
         bi1_0.id,
         cb1_0.id,
         cb1_0.department,
@@ -4852,739 +2007,58 @@ Hibernate:
         o1_0.status,
         bi1_0.required_qty,
         bi1_0.status,
-        bi1_0.unit,
-        pp1_0.created_at,
-        cb2_0.id,
-        cb2_0.department,
-        cb2_0.email,
-        cb2_0.full_name,
-        cb2_0.password,
-        pp1_0.planned_qty,
-        pp1_0.remarks,
-        pp1_0.status,
-        pp1_0.supplier 
+        bi1_0.unit 
     from
-        purchase_plans pp1_0 
-    join
         bom_items bi1_0 
-            on bi1_0.id=pp1_0.bom_item_id 
     left join
         users cb1_0 
             on cb1_0.id=bi1_0.created_by 
     join
         orders o1_0 
             on o1_0.id=bi1_0.order_id 
+    where
+        bi1_0.id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.department,
+        u1_0.email,
+        u1_0.full_name,
+        u1_0.password 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+Hibernate: 
+    select
+        bi1_0.id,
+        cb1_0.id,
+        cb1_0.department,
+        cb1_0.email,
+        cb1_0.full_name,
+        cb1_0.password,
+        bi1_0.deadline,
+        bi1_0.material_code,
+        bi1_0.material_name,
+        bi1_0.order_id,
+        o1_0.id,
+        o1_0.customer_name,
+        o1_0.delivery_date,
+        o1_0.order_date,
+        o1_0.order_number,
+        o1_0.order_qty,
+        o1_0.product_description,
+        o1_0.status,
+        bi1_0.required_qty,
+        bi1_0.status,
+        bi1_0.unit 
+    from
+        bom_items bi1_0 
     left join
-        users cb2_0 
-            on cb2_0.id=pp1_0.created_by 
-    where
-        pp1_0.id=?
-Hibernate: 
-    select
-        pr1_0.id,
-        pr1_0.estimated_cost,
-        pr1_0.finance_remarks,
-        pr1_0.justification,
-        pr1_0.purchase_plan_id,
-        pr1_0.raised_at,
-        pr1_0.raised_by,
-        pr1_0.request_number,
-        pr1_0.reviewed_at,
-        pr1_0.reviewed_by,
-        pr1_0.status 
-    from
-        purchase_requests pr1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
+        users cb1_0 
+            on cb1_0.id=bi1_0.created_by 
+    join
         orders o1_0 
+            on o1_0.id=bi1_0.order_id 
     where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.email=?
-Hibernate: 
-    select
-        bi1_0.id,
-        bi1_0.created_by,
-        bi1_0.deadline,
-        bi1_0.material_code,
-        bi1_0.material_name,
-        bi1_0.order_id,
-        bi1_0.required_qty,
-        bi1_0.status,
-        bi1_0.unit 
-    from
-        bom_items bi1_0
-Hibernate: 
-    select
-        u1_0.id,
-        u1_0.department,
-        u1_0.email,
-        u1_0.full_name,
-        u1_0.password 
-    from
-        users u1_0 
-    where
-        u1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-Hibernate: 
-    select
-        o1_0.id,
-        o1_0.customer_name,
-        o1_0.delivery_date,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.order_qty,
-        o1_0.product_description,
-        o1_0.status 
-    from
-        orders o1_0 
-    where
-        o1_0.id=?
-2026-06-01T20:29:27.127+05:30  INFO 19769 --- [purchase_request_system] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-06-01T20:29:27.131+05:30  INFO 19769 --- [purchase_request_system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-06-01T20:29:27.135+05:30  INFO 19769 --- [purchase_request_system] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-06-01T20:29:27.137+05:30  INFO 19769 --- [purchase_request_system] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-06-01T20:29:27.140+05:30  INFO 19769 --- [purchase_request_system] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.0.6:run (default-cli) on project purchase_request_system: Process terminated with exit code: 143 -> [Help 1]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+        bi1_0.id=?

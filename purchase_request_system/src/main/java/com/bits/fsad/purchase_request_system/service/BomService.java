@@ -41,6 +41,17 @@ public class BomService {
         return bomItemRepository.findByOrderId(orderId);
     }
 
+    public BomItem updateBomItem(Long id, BomItemRequest req, String email) {
+        BomItem item = bomItemRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("BOM item not found"));
+        item.setMaterialCode(req.getMaterialCode());
+        item.setMaterialName(req.getMaterialName());
+        item.setRequiredQty(req.getRequiredQty());
+        item.setUnit(req.getUnit());
+        item.setDeadline(req.getDeadline());
+        return bomItemRepository.save(item);
+    }
+
     public List<Order> getAllOrders() {
         return orderRepository.findAll();
     }

@@ -32,6 +32,11 @@ public class BomController {
         return ResponseEntity.ok(bomService.getAllBomItems());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<BomItem> updateBomItem(@PathVariable Long id, @RequestBody BomItemRequest req, Authentication auth) {
+        return ResponseEntity.ok(bomService.updateBomItem(id, req, auth.getName()));
+    }
+
     @GetMapping("/order/{orderId}")
     public ResponseEntity<List<BomItem>> getBomByOrder(@PathVariable Long orderId) {
         return ResponseEntity.ok(bomService.getBomItemsByOrder(orderId));
