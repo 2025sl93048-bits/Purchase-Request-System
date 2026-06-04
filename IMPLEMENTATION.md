@@ -270,11 +270,14 @@ Configured declaratively in [`SecurityConfig.java`](purchase_request_system/src/
 |---|:-:|:-:|:-:|:-:|
 | `/api/auth/**` | public | public | public | public |
 | `/api/bom/**` | ✅ | ✅ | ✅ | ✅ |
-| `/api/stock/**` | ❌ | ✅ | ✅ | ✅ |
+| `/api/stock/**` (GET) | ✅ | ✅ | ✅ | ✅ |
+| `/api/stock/**` (POST) | ❌ | ✅ | ✅ | ✅ |
 | `/api/purchase-plan/**` | ❌ | ✅ | ✅ | ✅ |
 | `/api/purchase-request/**` | ❌ | ❌ | ✅ | ✅ |
 | `/api/approval/**` | ❌ | ❌ | ❌ | ✅ |
 | `/api/reports/**` | ✅ | ✅ | ✅ | ✅ |
+
+> **Note on `/api/stock`**: `SecurityConfig` grants `GET /api/stock` to all four departments including `PRODUCTION` (added in the gap-fix — see §15). `POST /api/stock` (stock update) is enforced at the service level to `WAREHOUSE` only; the `hasAnyRole` matcher is intentionally permissive here to avoid a split-matcher, and the service rejects non-WAREHOUSE callers.
 
 Spring Security translates each user's `DepartmentType` into a `ROLE_<DEPT>` authority via `UserDetailsServiceImpl`, so `hasRole("FINANCE")` matches authority `ROLE_FINANCE`.
 
@@ -309,7 +312,7 @@ React Context exposing `{ user, login, register, logout }`:
 | `Login.jsx` | `/login` | public | Email + password form, sets context on success, navigates to `/dashboard`. |
 | `Register.jsx` | `/register` | public | Full Name + Email + Password + Department dropdown (4 options). |
 | `Dashboard.jsx` | `/dashboard` | any | Welcome card + dept-specific module tiles. |
-| `BomMRP.jsx` | `/bom` | all | PRODUCTION sees the form; everyone sees the table. |
+| `BomMRP.jsx` | `/bom` | all | PRODUCTION sees the form; everyone sees the table with Avail Stock and Shortfall columns populated once Warehouse has matched (see §15). |
 | `StockMatching.jsx` | `/stock` | WH/PUR/FIN | Update available stock; shortfall computed by backend, displayed with red/green tint. |
 | `PurchasePlan.jsx` | `/purchase-plan` | WH/PUR/FIN | WAREHOUSE creates; everyone views. |
 | `PurchaseRequest.jsx` | `/purchase-request` | PUR/FIN | List plans, click *Raise PR*. |
@@ -603,6 +606,61 @@ A. Seed inserts 1 APPROVED + 1 REJECTED + 1 PENDING (= 3). The smoke test then a
 | 7 | **PR fields not collected** | `PurchaseRequest.estimatedCost` and `justification` are persisted but the React *Raise PR* path doesn't collect them. |
 | 8 | **CORS / JWT secret not env-driven** | Both are hard-coded values in `application.properties`. Move to `@ConfigurationProperties` + env vars for staging/prod. |
 | 9 | **No password reset / email verification** | Out of scope for this academic build. |
+
+---
+
+---
+
+## 15. Gap fix — Production stock visibility in BOM/MRP
+
+### Problem
+
+Requirement 2 states that Production should be able to furnish details including **Available Stock** alongside Order Qty, BOM details, and Deadline. The original implementation only let Warehouse see and enter stock (`StockMatching.jsx`). Production users on the `/bom` page had no way to cross-check how much stock was available against what they were planning, leaving a functional gap.
+
+### Root cause
+
+1. **Backend** — `SecurityConfig` restricted `GET /api/stock` to `WAREHOUSE`, `PURCHASE`, `FINANCE` only. A Production JWT received a **403 Forbidden** when calling that endpoint.
+2. **Frontend** — `BomMRP.jsx` never fetched stock data and the BOM table had no *Avail Stock* or *Shortfall* columns.
+
+### Changes made
+
+#### Backend — [`SecurityConfig.java`](purchase_request_system/src/main/java/com/bits/fsad/purchase_request_system/security/SecurityConfig.java) (line 35)
+
+```java
+// Before
+.requestMatchers("/api/stock/**").hasAnyRole("WAREHOUSE", "PURCHASE", "FINANCE")
+
+// After
+.requestMatchers("/api/stock/**").hasAnyRole("PRODUCTION", "WAREHOUSE", "PURCHASE", "FINANCE")
+```
+
+`PRODUCTION` is now allowed to call `GET /api/stock` to read stock information. The POST endpoint (which mutates stock) is logically Warehouse-only — enforced at the service layer.
+
+#### Frontend — [`BomMRP.jsx`](purchase-request-system-app/src/pages/BomMRP.jsx)
+
+Five targeted changes:
+
+| Change | Location | Detail |
+|---|---|---|
+| Add `stockItems` state | line 9 | `const [stockItems, setStockItems] = useState([])` |
+| Fetch stock on mount | line 14 | `api.get('/stock').then(r => setStockItems(r.data)).catch(() => {})` — `.catch` silences the pre-Warehouse-match empty state |
+| Build lookup map | line 31 | `const stockByBomId = Object.fromEntries(stockItems.map(s => [s.bomItem?.id, s]))` — O(1) look-up by BOM row ID |
+| Add table headers | line 60 | `'Avail Stock'` and `'Shortfall'` inserted between `'Deadline'` and `'Status'` |
+| Add table cells | lines 71–72 | `stockByBomId[item.id]?.availableStock ?? '-'` and `stockByBomId[item.id]?.shortfall ?? '-'` — show `-` until Warehouse has matched that row |
+
+### Runtime behaviour after fix
+
+| Scenario | Avail Stock column | Shortfall column |
+|---|---|---|
+| BOM item exists, Warehouse has NOT yet matched it | `-` | `-` |
+| Warehouse matched, stock ≥ required | actual figure (e.g. `600`) | `0` |
+| Warehouse matched, stock < required | actual figure (e.g. `300`) | positive number (e.g. `200`) |
+
+The shortfall value is computed server-side in `StockService` as `max(0, requiredQty - availableStock)` and stored on `StockItem`; the frontend displays it directly — no client-side arithmetic.
+
+### No new API endpoint required
+
+`GET /api/stock` already returns `StockItem` rows with the nested `bomItem` object. The frontend map `stockByBomId` joins the two lists in the browser using `bomItem.id` as the key.
 
 ---
 

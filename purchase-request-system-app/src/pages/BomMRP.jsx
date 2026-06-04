@@ -6,10 +6,12 @@ export default function BomMRP() {
   const { user } = useAuth();
   const [orders, setOrders] = useState([]);
   const [bomItems, setBomItems] = useState([]);
+  const [stockItems, setStockItems] = useState([]);
   const [form, setForm] = useState({ orderId: '', materialCode: '', materialName: '', requiredQty: '', unit: '', deadline: '' });
   const [msg, setMsg] = useState('');
 
   useEffect(() => {
+    api.get('/stock').then(r => setStockItems(r.data)).catch(() => {});
     api.get('/bom/orders').then(r => setOrders(r.data));
     api.get('/bom').then(r => setBomItems(r.data));
   }, []);
@@ -26,6 +28,7 @@ export default function BomMRP() {
   };
 
   const isProduction = user?.department === 'PRODUCTION';
+  const stockByBomId = Object.fromEntries(stockItems.map(s => [s.bomItem?.id, s]));
 
   return (
     <div style={styles.container}>
@@ -54,7 +57,7 @@ export default function BomMRP() {
         <h3>BOM / MRP List</h3>
         <table style={styles.table}>
           <thead>
-            <tr>{['Order', 'Material Code', 'Material Name', 'Req Qty', 'Unit', 'Deadline', 'Status'].map(h => <th key={h} style={styles.th}>{h}</th>)}</tr>
+            <tr>{['Order', 'Material Code', 'Material Name', 'Req Qty', 'Unit', 'Deadline', 'Avail Stock', 'Shortfall', 'Status'].map(h => <th key={h} style={styles.th}>{h}</th>)}</tr>
           </thead>
           <tbody>
             {bomItems.map(item => (
@@ -65,6 +68,8 @@ export default function BomMRP() {
                 <td style={styles.td}>{item.requiredQty}</td>
                 <td style={styles.td}>{item.unit}</td>
                 <td style={styles.td}>{item.deadline}</td>
+                <td style={styles.td}>{stockByBomId[item.id]?.availableStock ?? '-'}</td>
+                <td style={styles.td}>{stockByBomId[item.id]?.shortfall ?? '-'}</td>
                 <td style={styles.td}><span style={badge(item.status)}>{item.status}</span></td>
               </tr>
             ))}

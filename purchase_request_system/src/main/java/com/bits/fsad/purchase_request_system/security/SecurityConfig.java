@@ -32,7 +32,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/bom/**").hasAnyRole("PRODUCTION", "WAREHOUSE", "PURCHASE", "FINANCE")
-                .requestMatchers("/api/stock/**").hasAnyRole("WAREHOUSE", "PURCHASE", "FINANCE")
+                .requestMatchers("/api/stock/**").hasAnyRole("PRODUCTION", "WAREHOUSE", "PURCHASE", "FINANCE")
                 .requestMatchers("/api/purchase-plan/**").hasAnyRole("WAREHOUSE", "PURCHASE", "FINANCE")
                 .requestMatchers("/api/purchase-request/**").hasAnyRole("PURCHASE", "FINANCE")
                 .requestMatchers("/api/approval/**").hasRole("FINANCE")
