@@ -155,7 +155,7 @@ Open **http://localhost:5173/** and follow the workflow:
 ```
    ┌─────────────────────┐
    │ 1️⃣  PRODUCTION      │   nishanth@test.com / pass123
-   │  → /bom              │   adds material requirement against an order
+   │  → /bom              │   adds material requirement against an order 
    └──────────┬──────────┘
               ▼
    ┌─────────────────────┐
