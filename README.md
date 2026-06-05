@@ -629,6 +629,274 @@ List.of(new SimpleGrantedAuthority("ROLE_" + user.getDepartment().name()))
 | `AuthService.java` | Business logic: calls `AuthenticationManager` to verify credentials, then calls `JwtUtils` to generate the token returned to the client |
 | `application.properties` | Stores the JWT signing secret and token expiry duration, injected into `JwtUtils` via `@Value` |
 
+---
+
+## 🛡️ RBAC — How Role-Based Access Control Works
+
+> **Short answer:** RBAC is enforced at **two independent layers** — the **backend enforces it via JWT** (the real security boundary), and the **frontend enforces it via `localStorage.user`** (purely a UX guard). Both layers use the `department` field, but they do it differently and for different reasons.
+
+---
+
+### The two layers at a glance
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  FRONTEND (UX layer)                                     │
+│  Source: localStorage.user → { department: "FINANCE" }  │
+│  Guards: ProtectedRoute, Navbar links, page content      │
+│  What happens on violation: redirect to /dashboard       │
+│  Can be bypassed: YES (by editing localStorage)          │
+└──────────────────────────┬───────────────────────────────┘
+                           │  Every API call carries JWT
+                           ▼
+┌──────────────────────────────────────────────────────────┐
+│  BACKEND (real security layer)                           │
+│  Source: JWT token → email → DB lookup → ROLE_FINANCE    │
+│  Guards: SecurityConfig URL rules + JwtAuthFilter        │
+│  What happens on violation: HTTP 403 Forbidden           │
+│  Can be bypassed: NO (JWT is server-signed, tamper-proof)│
+└──────────────────────────────────────────────────────────┘
+```
+
+Even if someone edits `localStorage` to fake a different department, the JWT still carries the original signed email — the backend re-loads the real role from MySQL on every request and rejects any unauthorised API call with 403.
+
+---
+
+### Layer 1 — Backend RBAC (JWT-based, the real gate)
+
+#### Files involved
+`SecurityConfig.java` · `JwtAuthFilter.java` · `JwtUtils.java` · `UserDetailsServiceImpl.java`
+
+#### How the role gets loaded from the JWT
+
+> The role is **NOT stored inside the JWT payload**. The JWT only stores the **email** as the `sub` (subject) claim. On every request, `UserDetailsServiceImpl` re-loads the role fresh from MySQL using that email.
+
+```
+JWT payload: { "sub": "nishanth@test.com", "iat": 1780315796, "exp": 1780402196 }
+                           │
+                           ▼
+UserDetailsServiceImpl.loadUserByUsername("nishanth@test.com")
+    → userRepository.findByEmail("nishanth@test.com")
+    → user.getDepartment() = PRODUCTION
+    → new SimpleGrantedAuthority("ROLE_PRODUCTION")    ← role assigned here, not from JWT
+```
+
+This means if an admin changes a user's department in the DB, the new role takes effect on the very next request — no token re-issue needed.
+
+#### The URL-to-role rules — `SecurityConfig.java`
+
+```java
+.authorizeHttpRequests(auth -> auth
+    .requestMatchers("/api/auth/**")             .permitAll()
+    .requestMatchers("/api/bom/**")              .hasAnyRole("PRODUCTION","WAREHOUSE","PURCHASE","FINANCE")
+    .requestMatchers("/api/stock/**")            .hasAnyRole("PRODUCTION","WAREHOUSE","PURCHASE","FINANCE")
+    .requestMatchers("/api/purchase-plan/**")    .hasAnyRole("WAREHOUSE","PURCHASE","FINANCE")
+    .requestMatchers("/api/purchase-request/**") .hasAnyRole("PURCHASE","FINANCE")
+    .requestMatchers("/api/approval/**")         .hasRole("FINANCE")
+    .requestMatchers("/api/reports/**")          .hasAnyRole("PRODUCTION","WAREHOUSE","PURCHASE","FINANCE")
+    .anyRequest().authenticated()
+)
+```
+
+`hasRole("FINANCE")` internally checks for authority `"ROLE_FINANCE"`. `UserDetailsServiceImpl` prepends `ROLE_` manually:
+
+```java
+// UserDetailsServiceImpl.java
+new SimpleGrantedAuthority("ROLE_" + user.getDepartment().name())
+// DepartmentType.FINANCE → "ROLE_FINANCE"
+```
+
+#### Backend RBAC matrix (source of truth)
+
+| API Endpoint | PRODUCTION | WAREHOUSE | PURCHASE | FINANCE |
+|---|:-:|:-:|:-:|:-:|
+| `POST /api/auth/**` | ✅ public | ✅ public | ✅ public | ✅ public |
+| `/api/bom/**` | ✅ | ✅ | ✅ | ✅ |
+| `/api/stock/**` | ✅ | ✅ | ✅ | ✅ |
+| `/api/purchase-plan/**` | ❌ 403 | ✅ | ✅ | ✅ |
+| `/api/purchase-request/**` | ❌ 403 | ❌ 403 | ✅ | ✅ |
+| `/api/approval/**` | ❌ 403 | ❌ 403 | ❌ 403 | ✅ |
+| `/api/reports/**` | ✅ | ✅ | ✅ | ✅ |
+
+---
+
+### Layer 2 — Frontend RBAC (localStorage-based, UX only)
+
+#### Files involved
+`AuthContext.jsx` · `ProtectedRoute.jsx` · `Navbar.jsx` · `App.jsx` · `axiosInstance.js`
+
+#### What gets stored in localStorage after login
+
+`AuthContext.jsx` receives the login API response and writes two keys:
+
+```js
+// AuthContext.jsx — login()
+localStorage.setItem('token', data.token);
+// Raw JWT string — read by axiosInstance on every API call
+
+localStorage.setItem('user', JSON.stringify({
+  email:      data.email,
+  fullName:   data.fullName,
+  department: data.department    // "PRODUCTION" / "WAREHOUSE" / "PURCHASE" / "FINANCE"
+}));
+```
+
+On page refresh, the `user` state re-hydrates from localStorage — no extra API call needed:
+
+```js
+// AuthContext.jsx — line 7–9
+const [user, setUser] = useState(() => {
+  const saved = localStorage.getItem('user');
+  return saved ? JSON.parse(saved) : null;
+});
+```
+
+On logout, both keys are removed:
+
+```js
+// AuthContext.jsx — logout()
+localStorage.removeItem('token');
+localStorage.removeItem('user');
+setUser(null);
+```
+
+#### How the JWT reaches the backend — `axiosInstance.js`
+
+```js
+// axiosInstance.js
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');                    // read JWT
+  if (token) config.headers.Authorization = `Bearer ${token}`;   // attach to every request
+  return config;
+});
+```
+
+Every `api.get()` / `api.post()` call across all pages automatically gets `Authorization: Bearer <jwt>` — no component has to think about it.
+
+#### Route-level guard — `ProtectedRoute.jsx`
+
+```jsx
+// ProtectedRoute.jsx
+export default function ProtectedRoute({ children, allowedDepts }) {
+  const { user } = useAuth();   // reads from AuthContext → backed by localStorage.user
+
+  if (!user)
+    return <Navigate to="/login" replace />;          // not logged in → /login
+
+  if (allowedDepts && !allowedDepts.includes(user.department))
+    return <Navigate to="/dashboard" replace />;      // wrong dept → /dashboard
+
+  return children;                                    // allowed → render the page
+}
+```
+
+Used in `App.jsx` to wrap every route:
+
+```jsx
+// App.jsx — route definitions with ProtectedRoute
+<Route path="/approval"
+  element={
+    <ProtectedRoute allowedDepts={['FINANCE']}>   {/* FINANCE only */}
+      <Approval />
+    </ProtectedRoute>
+  } />
+
+<Route path="/purchase-plan"
+  element={
+    <ProtectedRoute allowedDepts={['WAREHOUSE','PURCHASE','FINANCE']}>
+      <PurchasePlan />
+    </ProtectedRoute>
+  } />
+
+<Route path="/dashboard"
+  element={
+    <ProtectedRoute>          {/* no allowedDepts = any logged-in user */}
+      <Dashboard />
+    </ProtectedRoute>
+  } />
+```
+
+#### Frontend route RBAC matrix
+
+| Route | `allowedDepts` | Wrong dept gets |
+|---|---|---|
+| `/dashboard` | any logged-in | redirect `/login` if not logged in |
+| `/bom` | `['PRODUCTION','WAREHOUSE','PURCHASE','FINANCE']` | redirect `/dashboard` |
+| `/stock` | `['WAREHOUSE','PURCHASE','FINANCE']` | redirect `/dashboard` |
+| `/purchase-plan` | `['WAREHOUSE','PURCHASE','FINANCE']` | redirect `/dashboard` |
+| `/purchase-request` | `['PURCHASE','FINANCE']` | redirect `/dashboard` |
+| `/approval` | `['FINANCE']` | redirect `/dashboard` |
+| `/status` | any logged-in | redirect `/login` if not logged in |
+| `/reports` | any logged-in | redirect `/login` if not logged in |
+
+#### Navbar-level RBAC — `Navbar.jsx`
+
+The Navbar renders only the links relevant to the current user's department — PRODUCTION users never even see the "Approvals" link:
+
+```js
+// Navbar.jsx
+const DEPT_LINKS = {
+  PRODUCTION: [{ to: '/bom',             label: '📋 BOM / MRP' }],
+  WAREHOUSE:  [{ to: '/bom',             label: '📋 View BOM' },
+               { to: '/stock',           label: '📦 Stock Matching' },
+               { to: '/purchase-plan',   label: '📑 Purchase Plan' }],
+  PURCHASE:   [{ to: '/purchase-plan',   label: '📑 Purchase Plans' },
+               { to: '/purchase-request',label: '🎟 Purchase Requests' }],
+  FINANCE:    [{ to: '/approval',        label: '✅ Approvals' }],
+};
+
+const links = user ? (DEPT_LINKS[user.department] || []) : [];
+// user.department comes from AuthContext → localStorage.user
+```
+
+---
+
+### Why two layers? Why not just one?
+
+| Question | Answer |
+|---|---|
+| **Why does the backend use JWT for RBAC?** | JWT is cryptographically signed with the server's secret key. No one can forge or alter the role. `JwtUtils.validateToken()` detects any tampering before a role check even runs. This is the **only true security boundary**. |
+| **Why does the frontend use localStorage for RBAC?** | React runs in the browser and has no access to the server's signing secret — it cannot independently trust a JWT claim. Instead, the server sends `department` in the login response and the frontend stores it as plain JSON. This is used **purely for UX** — hiding irrelevant links and preventing accidental wrong-page navigation. |
+| **What if someone edits `localStorage.user.department = "FINANCE"` in DevTools?** | The Navbar shows Finance links and `ProtectedRoute` lets them reach `/approval`. But when the page calls `PUT /api/approval`, the backend reads the JWT (not localStorage), looks up the real role from MySQL, finds `ROLE_PRODUCTION`, and returns **HTTP 403**. The localStorage edit achieves nothing real. |
+| **Is the role stored inside the JWT claims?** | No. Only the email (`sub`) is stored in the JWT. The role is fetched from MySQL on every single request via `UserDetailsServiceImpl.loadUserByUsername(email)`. This keeps tokens small and ensures department changes take effect immediately without re-login. |
+
+---
+
+### End-to-end RBAC trace — PRODUCTION user trying to reach `/approval`
+
+```
+─── FRONTEND ──────────────────────────────────────────────────────────
+
+User navigates to http://localhost:5173/approval
+
+App.jsx → <ProtectedRoute allowedDepts={['FINANCE']}>
+  ProtectedRoute reads user.department from AuthContext (localStorage.user)
+  user.department = "PRODUCTION"
+  "PRODUCTION" not in ["FINANCE"]
+  → <Navigate to="/dashboard" replace />    ← redirected, page never renders
+
+─── BACKEND (if user bypasses the frontend and calls API directly) ────
+
+PUT http://localhost:8080/api/approval
+Authorization: Bearer <PRODUCTION user's valid JWT>
+
+[JwtAuthFilter.java]
+  extracts token → JwtUtils.validateToken() → valid ✓
+  JwtUtils.getUsernameFromToken() → "nishanth@test.com"
+
+[UserDetailsServiceImpl.java]
+  userRepository.findByEmail("nishanth@test.com")
+  department = PRODUCTION → authority = "ROLE_PRODUCTION"
+  SecurityContextHolder populated ✓
+
+[SecurityConfig.java]
+  rule: /api/approval/** → hasRole("FINANCE")  →  checks for "ROLE_FINANCE"
+  principal has "ROLE_PRODUCTION" ≠ "ROLE_FINANCE"
+  → HTTP 403 Forbidden   ← controller never executes, zero data exposed
+```
+
+The system is **secure at the backend regardless of what the frontend does**.
+
 The system follows a **strict linear chain** — each department picks up exactly where the previous one left off. No step can be skipped.
 
 ```
