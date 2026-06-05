@@ -346,7 +346,288 @@ It covers:
 
 ---
 
-## 👥 How the 4 Departments Work Together
+## 🔐 Spring Security — Complete Implementation & Flow
+
+This section explains exactly how Spring Security is wired in this project, file by file, for both the **Login flow** and every **subsequent authenticated request**.
+
+---
+
+### Files involved
+
+```
+src/main/java/com/bits/fsad/purchase_request_system/
+│
+├── security/
+│   ├── SecurityConfig.java          ← Master security configuration (filter chain, CORS, roles)
+│   ├── JwtAuthFilter.java           ← Intercepts every request, validates JWT
+│   ├── JwtUtils.java                ← Generates, parses, and validates JWT tokens
+│   └── UserDetailsServiceImpl.java  ← Loads user from DB by email for Spring Security
+│
+├── controller/
+│   └── AuthController.java          ← Exposes POST /api/auth/login and /register
+│
+├── service/
+│   └── AuthService.java             ← Login/register business logic
+│
+└── resources/
+    └── application.properties       ← JWT secret key + expiry config
+```
+
+---
+
+### FLOW 1 — Login (`POST /api/auth/login`)
+
+```
+React Frontend                  Spring Boot Backend
+─────────────────               ────────────────────────────────────────────────────────────
+POST /api/auth/login
+{ email, password }
+        │
+        ▼
+[1] SecurityConfig.java
+    .requestMatchers("/api/auth/**").permitAll()
+    → This URL is PUBLIC — no JWT check needed, request passes straight through
+        │
+        ▼
+[2] AuthController.java  →  POST /api/auth/login
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest req)
+    → Receives { email, password } as LoginRequest DTO
+    → Calls authService.login(req)
+        │
+        ▼
+[3] AuthService.java  →  login()
+    Step A: authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(email, password))
+    → Hands credentials to Spring Security's AuthenticationManager
+        │
+        ▼
+[4] UserDetailsServiceImpl.java  →  loadUserByUsername(email)
+    → Spring Security calls this automatically during authenticate()
+    → Does: userRepository.findByEmail(email)
+    → If not found → throws UsernameNotFoundException → 401
+    → If found → returns Spring Security User object with:
+        - email as the username
+        - BCrypt-hashed password
+        - Single authority: "ROLE_PRODUCTION" / "ROLE_WAREHOUSE" / "ROLE_PURCHASE" / "ROLE_FINANCE"
+        │
+        ▼
+[5] Back in AuthenticationManager
+    → Calls BCryptPasswordEncoder.matches(rawPassword, hashedPassword)
+    → If mismatch → throws BadCredentialsException → 401
+    → If match → authentication succeeds ✓
+        │
+        ▼
+[6] AuthService.java  (continues after authenticate() returns)
+    → userRepository.findByEmail(email)  — fetch full User entity from DB
+    → jwtUtils.generateToken(email)      — create signed JWT
+        │
+        ▼
+[7] JwtUtils.java  →  generateToken(email)
+    → Jwts.builder()
+        .setSubject(email)                              ← email stored as JWT subject
+        .setIssuedAt(new Date())                        ← current timestamp
+        .setExpiration(now + 86400000ms = 24 hours)     ← from application.properties
+        .signWith(                                      ← HMAC-SHA256 signature
+            Keys.hmacShaKeyFor(secret.getBytes()),      ← secret from application.properties
+            SignatureAlgorithm.HS256)
+        .compact()
+    → Returns a Base64 JWT string, e.g.:
+      eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuaXNoYW50aC....<signature>
+        │
+        ▼
+[8] AuthController returns HTTP 200
+    {
+      "token":      "eyJhbGci...",
+      "email":      "nishanth@test.com",
+      "fullName":   "Nishanth Rao",
+      "department": "PRODUCTION"
+    }
+        │
+        ▼
+React stores token in localStorage.token
+React stores { email, fullName, department } in localStorage.user
+User is redirected to /dashboard
+```
+
+---
+
+### FLOW 2 — Every Subsequent Request (JWT Validation)
+
+After login, every API call from the frontend includes `Authorization: Bearer <jwt>`. Here is exactly what happens:
+
+```
+React Frontend                  Spring Boot Backend
+─────────────────               ────────────────────────────────────────────────────────────
+GET /api/bom
+Authorization: Bearer eyJhbGci...
+        │
+        ▼
+[1] JwtAuthFilter.java  (runs on EVERY request — extends OncePerRequestFilter)
+    doFilterInternal(request, response, filterChain):
+
+    Step A — Extract token
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);   // strip "Bearer " prefix
+        }
+
+    Step B — Validate token via JwtUtils.validateToken(token)
+        │
+        ▼
+[2] JwtUtils.java  →  validateToken(token)
+    → Jwts.parserBuilder()
+        .setSigningKey(Keys.hmacShaKeyFor(secret.getBytes()))
+        .build()
+        .parseClaimsJws(token)   // verifies signature + checks expiry
+    → If invalid/expired → throws JwtException → returns false
+    → If valid → returns true
+        │
+        ▼ (if valid)
+[3] JwtUtils.java  →  getUsernameFromToken(token)
+    → Parses the JWT claims
+    → Returns the "sub" (subject) field = the email stored at login time
+
+    Step C — Load UserDetails
+[4] UserDetailsServiceImpl.java  →  loadUserByUsername(email)
+    → userRepository.findByEmail(email)
+    → Returns Spring Security User with email + ROLE_<DEPARTMENT>
+
+    Step D — Set Authentication in SecurityContext
+[5] JwtAuthFilter.java (continues)
+    UsernamePasswordAuthenticationToken authToken =
+        new UsernamePasswordAuthenticationToken(
+            userDetails,               // principal
+            null,                      // credentials (not needed after auth)
+            userDetails.getAuthorities()  // [ROLE_PRODUCTION] etc.
+        );
+    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+    SecurityContextHolder.getContext().setAuthentication(authToken);
+    → Spring Security now knows WHO is making this request and what ROLE they have
+
+    Step E — Continue the filter chain
+    filterChain.doFilter(request, response);
+        │
+        ▼
+[6] SecurityConfig.java  →  authorizeHttpRequests rules
+    → Checks if the authenticated user's role is allowed for this URL:
+
+    /api/auth/**             → permitAll()  (no role needed)
+    /api/bom/**              → PRODUCTION, WAREHOUSE, PURCHASE, FINANCE
+    /api/stock/**            → PRODUCTION, WAREHOUSE, PURCHASE, FINANCE
+    /api/purchase-plan/**    → WAREHOUSE, PURCHASE, FINANCE
+    /api/purchase-request/** → PURCHASE, FINANCE
+    /api/approval/**         → FINANCE only
+    /api/reports/**          → PRODUCTION, WAREHOUSE, PURCHASE, FINANCE
+
+    → If role matches → request continues to the controller ✓
+    → If role does NOT match → HTTP 403 Forbidden (no controller is ever reached)
+        │
+        ▼
+[7] Controller method executes
+    → auth.getName() returns the email (from JWT subject via SecurityContext)
+    → Services use this email to look up the User entity:
+        userRepository.findByEmail(email)  → identifies who performed the action
+```
+
+---
+
+### What happens if the JWT is invalid or missing?
+
+```
+Missing token (no Authorization header):
+    JwtAuthFilter → authHeader is null → skips all JWT logic
+    → SecurityContextHolder has no authentication
+    → SecurityConfig → .anyRequest().authenticated() → HTTP 401
+
+Expired token:
+    JwtUtils.validateToken() → parseClaimsJws throws ExpiredJwtException
+    → validateToken returns false
+    → JwtAuthFilter skips setting authentication
+    → HTTP 401
+
+Tampered token (signature mismatch):
+    JwtUtils.validateToken() → parseClaimsJws throws SignatureException
+    → validateToken returns false → HTTP 401
+
+Wrong role (e.g. PRODUCTION user hits /api/approval):
+    JWT is valid, authentication IS set in SecurityContext
+    → SecurityConfig role check fails → HTTP 403 Forbidden
+```
+
+---
+
+### Key configuration — `application.properties`
+
+```properties
+# Secret used to sign and verify every JWT (HMAC-SHA256 key)
+app.jwt.secret=PurchaseRequestSystem_SuperSecret_Key_2026_FSAD_BITS
+
+# Token lifetime: 86400000 ms = 24 hours
+app.jwt.expiration-ms=86400000
+```
+
+`JwtUtils` reads these via `@Value("${app.jwt.secret}")` and `@Value("${app.jwt.expiration-ms}")`.
+
+---
+
+### Why CSRF is disabled
+
+```java
+.csrf(csrf -> csrf.disable())
+```
+
+CSRF protection is only needed for cookie-based session auth. This app is **stateless** — it uses JWT in the `Authorization` header, not cookies. There is no session to hijack, so CSRF is irrelevant and safely disabled.
+
+---
+
+### Why `SessionCreationPolicy.STATELESS`
+
+```java
+.sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+```
+
+Tells Spring Security **never to create or use an HTTP session**. Every request must carry its own JWT. This means the server holds zero session state — it can handle any request on any server instance, making the app horizontally scalable.
+
+---
+
+### CORS configuration
+
+```java
+config.setAllowedOrigins(List.of("http://localhost:5173"));   // Vite dev server
+config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+config.setAllowedHeaders(List.of("*"));
+config.setAllowCredentials(true);
+```
+
+Allows the React frontend (port 5173) to call the Spring Boot backend (port 8080) across different ports. Without this, the browser would block all requests.
+
+---
+
+### Role → Authority mapping
+
+`UserDetailsServiceImpl` creates the Spring Security authority by prepending `ROLE_` to the department enum:
+
+```java
+List.of(new SimpleGrantedAuthority("ROLE_" + user.getDepartment().name()))
+// e.g. DepartmentType.FINANCE → "ROLE_FINANCE"
+```
+
+`SecurityConfig` uses `hasRole("FINANCE")` which internally checks for `"ROLE_FINANCE"` — the prefix is added automatically by Spring Security.
+
+---
+
+### Complete file responsibility summary
+
+| File | Responsibility |
+|---|---|
+| `SecurityConfig.java` | Wires the entire security chain: CORS, CSRF, session policy, URL-to-role rules, registers `JwtAuthFilter` |
+| `JwtAuthFilter.java` | Runs on every HTTP request; extracts Bearer token, validates it, and sets the authenticated principal into `SecurityContextHolder` |
+| `JwtUtils.java` | Low-level JWT operations: generate token (with email as subject, HS256 signed, 24h expiry), extract subject, validate signature + expiry |
+| `UserDetailsServiceImpl.java` | Bridge between Spring Security and the database: loads a `UserDetails` object by email so Spring can compare passwords and assign roles |
+| `AuthController.java` | HTTP entry point: exposes `POST /api/auth/login` and `POST /api/auth/register` — both are public (no JWT needed) |
+| `AuthService.java` | Business logic: calls `AuthenticationManager` to verify credentials, then calls `JwtUtils` to generate the token returned to the client |
+| `application.properties` | Stores the JWT signing secret and token expiry duration, injected into `JwtUtils` via `@Value` |
 
 The system follows a **strict linear chain** — each department picks up exactly where the previous one left off. No step can be skipped.
 
