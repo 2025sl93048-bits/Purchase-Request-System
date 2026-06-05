@@ -343,3 +343,142 @@ It covers:
 🏷️ `Spring Boot 4` · `Java 21` · `React 19` · `Vite 8` · `MySQL 8/9` · `JWT`
 
 </div>
+
+---
+
+## 👥 How the 4 Departments Work Together
+
+The system follows a **strict linear chain** — each department picks up exactly where the previous one left off. No step can be skipped.
+
+```
+🏭 PRODUCTION  ──►  📦 WAREHOUSE  ──►  🛒 PURCHASE  ──►  💰 FINANCE
+ (creates need)     (checks stock)    (formal request)   (approves ₹)
+```
+
+---
+
+### 🏭 PRODUCTION — *"What do we need?"*
+
+**Who they are:** The manufacturing/factory team — the people actually building the product for the customer.
+
+**What they do in real life:**  
+When a customer order arrives, Production looks at the order and figures out exactly what raw materials are needed to fulfil it. They create a **Bill of Materials (BOM)** — essentially a shopping list tied to that specific order.
+
+**In this app — step by step:**
+1. Login as a `PRODUCTION` user (e.g. `nishanth@test.com / pass123`)
+2. Go to **`/bom`** (BOM / MRP Entry)
+3. Select a customer order from the dropdown (e.g. *ORD-001 — ABC Industries — Industrial Pumps*)
+4. Fill in the material details:
+   - Material Code (e.g. `MAT-001`)
+   - Material Name (e.g. `Steel Pipe 10mm`)
+   - Required Quantity (e.g. `500`)
+   - Unit (e.g. `kg`)
+   - Deadline (by when is it needed)
+5. Click **"Add BOM Item"** — a requirement row appears with status `PENDING`
+6. They can **edit** their own BOM rows if quantities change
+7. Check **`/status`** to see if Warehouse has acted on their requirements
+
+> **Analogy:** A chef looking at a dinner order and writing: *"I need 5 kg flour, 2 litres oil, 10 eggs."*
+
+---
+
+### 📦 WAREHOUSE — *"What do we have vs what do we need?"*
+
+**Who they are:** The stores/inventory team — they physically manage raw material stock on the shelves.
+
+**What they do in real life:**  
+Warehouse sees all the BOM requirements from Production and checks existing stock. For each material, they record how much is physically available. The system **automatically computes the shortfall** (Required − Available). If there's a shortfall, they create a **Purchase Plan** — a formal procurement note saying *"we need to buy X units of this material from supplier Y."*
+
+**In this app — step by step:**
+1. Login as a `WAREHOUSE` user (e.g. `abhinav@test.com / pass123`)
+2. Go to **`/stock`** (Stock Matching)
+3. Click any BOM row in the table — the form auto-fills with that material's details
+4. Enter the available stock quantity (e.g. `300`)
+5. Submit — the system instantly shows the shortfall in red:
+   > Required: 500 kg | Available: 300 kg → **Shortfall: 200 kg**
+6. Go to **`/purchase-plan`**
+7. Select the BOM item from the dropdown — the **planned quantity auto-fills from the shortfall** (200 kg)
+8. Add a supplier name and any remarks → click **"Create Purchase Plan"**
+9. Track their own plans at **`/status`**
+
+> **Analogy:** The stores manager checks the shelves, finds only 3 litres of oil when 5 are needed, and writes: *"Shortfall 2 litres — order from Supplier XYZ."*
+
+---
+
+### 🛒 PURCHASE — *"Let's make it official."*
+
+**Who they are:** The procurement department — they deal with suppliers, purchase orders, and paperwork.
+
+**What they do in real life:**  
+The Purchase team reviews all the plans created by Warehouse and converts them into formal **Purchase Requests (PRs)**. A PR is the official document that goes to Finance for budget approval. Each PR gets a unique reference number like `PR-A1B2C3D4`.
+
+**In this app — step by step:**
+1. Login as a `PURCHASE` user (e.g. `jeevith@bits.com / pass123`)
+2. Go to **`/purchase-plan`** to review all warehouse plans
+3. Go to **`/purchase-request`**
+4. For each plan, click **"Raise PR"** — instantly creates a purchase request with a unique auto-generated number
+5. The button immediately changes to **"✓ PR Raised"** (disabled) — prevents accidental duplicates
+6. Use the **filter by Order** dropdown to focus on specific customer orders
+7. See all raised PRs in the bottom table with their current approval status
+8. Track status at **`/status`**
+
+> **Analogy:** The procurement officer takes the stores manager's handwritten note and converts it into a formal Purchase Order with a reference number, ready to send to the Finance desk.
+
+---
+
+### 💰 FINANCE — *"Approved or rejected?"*
+
+**Who they are:** The finance/accounts team — they control the company's budget and authorise spending.
+
+**What they do in real life:**  
+Finance receives all pending Purchase Requests and reviews them against the available budget. They either **approve** (money is released, procurement can proceed) or **reject** (budget not available or request not justified). They must add remarks explaining their decision. Once they act, the status is updated and every department can see the outcome.
+
+**In this app — step by step:**
+1. Login as a `FINANCE` user (e.g. `nishanth@company.com / pass123`)
+2. Go to **`/approval`**
+3. See the pending PRs table — material name, order number, quantity, who raised it, when it was raised
+4. Type remarks in the inline box (e.g. *"Approved — within Q2 budget"* or *"Rejected — exceeds quarterly cap"*)
+5. Click **"✓ Approve"** or **"✗ Reject"**
+6. The PR status immediately updates to `APPROVED` (green) or `REJECTED` (red) — visible to everyone
+7. Go to **`/reports`** → **Pipeline tab** to see the full journey of every single material from BOM to Finance decision
+
+> **Analogy:** The CFO reviews the procurement document, checks the budget spreadsheet, writes a decision note, and either signs it (approved) or stamps it rejected.
+
+---
+
+### 🔗 The Complete Sequence — End to End
+
+```
+Customer Order Received
+        │
+        ▼
+[1] 🏭 PRODUCTION — /bom
+    Adds BOM item: "Need 500 kg Steel Pipe for ORD-001"
+        │
+        ▼
+[2] 📦 WAREHOUSE — /stock
+    Enters available stock: 300 kg
+    System computes shortfall: 200 kg  ◄── automatic
+        │
+        ▼
+[3] 📦 WAREHOUSE — /purchase-plan
+    Creates plan: "Buy 200 kg Steel Pipe from Acme Supplies"
+        │
+        ▼
+[4] 🛒 PURCHASE — /purchase-request
+    Raises formal PR: PR-A1B2C3D4
+        │
+        ▼
+[5] 💰 FINANCE — /approval
+    Reviews PR → adds remarks → Approves or Rejects
+        │
+        ▼
+[6] 📊 EVERYONE — /status  +  /reports
+    Full visibility into pipeline state at any time
+```
+
+**Key rules:**
+- Each step must happen before the next can proceed
+- Every department can always view **`/status`** and **`/reports`** to see where things stand
+- Finance is the final gatekeeper — nothing is procured without their approval
+- All actions are logged with timestamps and the name of the person who performed them
