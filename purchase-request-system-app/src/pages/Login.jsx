@@ -7,47 +7,51 @@ export default function Login() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setLoading(true);
     try {
       await login(form.email, form.password);
       navigate('/dashboard');
     } catch {
-      setError('Invalid email or password');
+      setError('Invalid email or password. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Purchase Request System</h2>
-        <h3 style={styles.sub}>Sign In</h3>
-        {error && <p style={styles.error}>{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <label style={styles.label}>Email</label>
-          <input style={styles.input} type="email" value={form.email}
-            onChange={e => setForm({ ...form, email: e.target.value })} required />
-          <label style={styles.label}>Password</label>
-          <input style={styles.input} type="password" value={form.password}
-            onChange={e => setForm({ ...form, password: e.target.value })} required />
-          <button type="submit" style={styles.btn}>Login</button>
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-logo">🛒</div>
+        <h2 className="auth-title">Welcome back</h2>
+        <p className="auth-sub">Purchase Request System — sign in to continue</p>
+
+        {error && <div className="msg-error">{error}</div>}
+
+        <form onSubmit={handleSubmit} className="form">
+          <div className="field">
+            <label className="field-label">Email address</label>
+            <input className="field-input" type="email" placeholder="you@company.com"
+              value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
+          </div>
+          <div className="field">
+            <label className="field-label">Password</label>
+            <input className="field-input" type="password" placeholder="••••••••"
+              value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required />
+          </div>
+          <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
+            {loading ? 'Signing in…' : 'Sign In →'}
+          </button>
         </form>
-        <p style={styles.link}>Don't have an account? <Link to="/register">Register</Link></p>
+
+        <p className="auth-link">
+          Don't have an account? <Link to="/register">Register here</Link>
+        </p>
       </div>
     </div>
   );
 }
-
-const styles = {
-  container: { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: '#f0f4f8' },
-  card: { background: '#fff', padding: 40, borderRadius: 8, boxShadow: '0 2px 16px #0001', width: 360 },
-  title: { margin: '0 0 4px', color: '#1e3a5f', fontSize: 20, textAlign: 'center' },
-  sub: { margin: '0 0 20px', color: '#555', textAlign: 'center', fontWeight: 400 },
-  label: { display: 'block', marginBottom: 4, fontSize: 13, color: '#444' },
-  input: { width: '100%', padding: '8px 10px', marginBottom: 14, border: '1px solid #ccc', borderRadius: 4, fontSize: 14, boxSizing: 'border-box' },
-  btn: { width: '100%', padding: 10, background: '#1e3a5f', color: '#fff', border: 'none', borderRadius: 4, fontSize: 15, cursor: 'pointer' },
-  error: { color: 'red', fontSize: 13, marginBottom: 10 },
-  link: { marginTop: 16, textAlign: 'center', fontSize: 13 },
-};

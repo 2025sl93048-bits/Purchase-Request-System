@@ -28,4 +28,9 @@ public class ReportController {
     public ResponseEntity<Map<String, Object>> financeApprovalReport() {
         return ResponseEntity.ok(reportService.getFinanceApprovalReport());
     }
+
+    @GetMapping("/pipeline")
+    public ResponseEntity<Map<String, Object>> pipelineReport() {
+        return ResponseEntity.ok(reportService.getPipelineReport());
+    }
 }

@@ -2,18 +2,18 @@ import { useState, useEffect } from 'react';
 import api from '../api/axiosInstance';
 import { useAuth } from '../context/AuthContext';
 
+const Badge = ({ s }) => <span className={`badge badge-${(s || 'pending').toLowerCase()}`}>{s}</span>;
+
 export default function Status() {
   const { user } = useAuth();
   const dept = user?.department;
 
-  const [bomItems, setBomItems] = useState([]);
-  const [plans, setPlans] = useState([]);
-  const [requests, setRequests] = useState([]);
+  const [bomItems,  setBomItems]  = useState([]);
+  const [plans,     setPlans]     = useState([]);
+  const [requests,  setRequests]  = useState([]);
 
   useEffect(() => {
-    if (['PRODUCTION', 'WAREHOUSE', 'PURCHASE', 'FINANCE'].includes(dept)) {
-      api.get('/bom').then(r => setBomItems(r.data)).catch(() => {});
-    }
+    api.get('/bom').then(r => setBomItems(r.data)).catch(() => {});
     if (['WAREHOUSE', 'PURCHASE', 'FINANCE'].includes(dept)) {
       api.get('/purchase-plan').then(r => setPlans(r.data)).catch(() => {});
     }
@@ -22,168 +22,159 @@ export default function Status() {
     }
   }, [dept]);
 
-  const summary = (items, field = 'status') => {
-    const counts = {};
-    items.forEach(i => { const s = i[field]; counts[s] = (counts[s] || 0) + 1; });
-    return counts;
-  };
+  const myBomItems  = dept === 'PRODUCTION' ? bomItems.filter(b => b.createdBy?.email === user?.email) : bomItems;
+  const myPlans     = dept === 'WAREHOUSE'  ? plans.filter(p => p.createdBy?.email === user?.email) : plans;
+  const myRequests  = dept === 'PURCHASE'   ? requests.filter(r => r.raisedBy?.email === user?.email) : requests;
 
-  // Filter data relevant to the logged-in user's department
-  const myBomItems = dept === 'PRODUCTION'
-    ? bomItems.filter(b => b.createdBy?.email === user?.email)
-    : bomItems;
-
-  const myPlans = dept === 'WAREHOUSE'
-    ? plans.filter(p => p.createdBy?.email === user?.email)
-    : plans;
-
-  const myRequests = dept === 'PURCHASE'
-    ? requests.filter(r => r.raisedBy?.email === user?.email)
-    : requests;
-
-  // Build summary cards based on what's relevant for each department
-  const summaryCards = [];
-  if (['PRODUCTION', 'WAREHOUSE', 'PURCHASE', 'FINANCE'].includes(dept)) {
-    summaryCards.push({ label: dept === 'PRODUCTION' ? 'My Material Requests (BOM)' : 'Material Requests (BOM)', count: myBomItems.length, detail: summary(myBomItems) });
-  }
-  if (['WAREHOUSE', 'PURCHASE', 'FINANCE'].includes(dept)) {
-    summaryCards.push({ label: dept === 'WAREHOUSE' ? 'My Purchase Plans' : 'Purchase Plans', count: myPlans.length, detail: summary(myPlans) });
-  }
-  if (['PURCHASE', 'FINANCE'].includes(dept)) {
-    summaryCards.push({ label: dept === 'PURCHASE' ? 'My Purchase Requests' : 'Purchase Requests', count: myRequests.length, detail: summary(myRequests) });
-  }
+  const countBy = (arr, key = 'status') => arr.reduce((m, i) => { m[i[key]] = (m[i[key]] || 0) + 1; return m; }, {});
 
   return (
-    <div style={styles.container}>
-      <h2 style={styles.heading}>Status Overview</h2>
-      <p style={styles.deptBadge}>Department: <strong>{dept}</strong></p>
-
-      <div style={styles.summaryRow}>
-        {summaryCards.map(s => (
-          <div key={s.label} style={styles.summaryCard}>
-            <div style={styles.summaryLabel}>{s.label}</div>
-            <div style={styles.summaryCount}>{s.count}</div>
-            {Object.entries(s.detail).map(([k, v]) => (
-              <div key={k} style={styles.summaryItem}><span style={badge(k)}>{k}</span> {v}</div>
-            ))}
-          </div>
-        ))}
+    <div className="page">
+      <div className="page-header">
+        <h2 className="page-title">📊 Status Overview</h2>
+        <p className="page-subtitle">Current workflow status for the <strong>{dept}</strong> department</p>
       </div>
 
-      {/* Production: show their BOM submissions */}
+      {/* Summary tiles */}
+      <div className="stat-row">
+        <div className="stat-tile blue">
+          <div className="stat-value">{myBomItems.length}</div>
+          <div className="stat-label">{dept === 'PRODUCTION' ? 'My ' : ''}Material Requests</div>
+        </div>
+        {['WAREHOUSE', 'PURCHASE', 'FINANCE'].includes(dept) && (
+          <div className="stat-tile">
+            <div className="stat-value">{myPlans.length}</div>
+            <div className="stat-label">{dept === 'WAREHOUSE' ? 'My ' : ''}Purchase Plans</div>
+          </div>
+        )}
+        {['PURCHASE', 'FINANCE'].includes(dept) && (
+          <>
+            <div className="stat-tile orange">
+              <div className="stat-value orange">{myRequests.filter(r => r.status === 'PENDING').length}</div>
+              <div className="stat-label">Pending PRs</div>
+            </div>
+            <div className="stat-tile green">
+              <div className="stat-value green">{myRequests.filter(r => r.status === 'APPROVED').length}</div>
+              <div className="stat-label">Approved PRs</div>
+            </div>
+            <div className="stat-tile red">
+              <div className="stat-value red">{myRequests.filter(r => r.status === 'REJECTED').length}</div>
+              <div className="stat-label">Rejected PRs</div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Production: their BOM submissions */}
       {dept === 'PRODUCTION' && (
-        <div style={styles.card}>
-          <h3>My Material Requests (BOM)</h3>
-          <table style={styles.table}>
-            <thead>
-              <tr>{['Order', 'Material Code', 'Material Name', 'Required Qty', 'Unit', 'Deadline', 'Status'].map(h => <th key={h} style={styles.th}>{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {myBomItems.map(b => (
-                <tr key={b.id}>
-                  <td style={styles.td}>{b.order?.orderNumber}</td>
-                  <td style={styles.td}>{b.materialCode}</td>
-                  <td style={styles.td}>{b.materialName}</td>
-                  <td style={styles.td}>{b.requiredQty}</td>
-                  <td style={styles.td}>{b.unit}</td>
-                  <td style={styles.td}>{b.deadline}</td>
-                  <td style={styles.td}><span style={badge(b.status)}>{b.status}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="card">
+          <h3 className="card-title"><span className="card-title-icon">📋</span> My Material Requests (BOM)</h3>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>{['Order', 'Material Code', 'Material Name', 'Required Qty', 'Unit', 'Deadline', 'Status'].map(h => <th key={h}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {myBomItems.map(b => (
+                  <tr key={b.id}>
+                    <td>{b.order?.orderNumber}</td>
+                    <td>{b.materialCode}</td>
+                    <td>{b.materialName}</td>
+                    <td>{b.requiredQty}</td>
+                    <td>{b.unit}</td>
+                    <td>{b.deadline}</td>
+                    <td><Badge s={b.status} /></td>
+                  </tr>
+                ))}
+                {myBomItems.length === 0 && <tr className="empty-row"><td colSpan={7}>No BOM entries yet</td></tr>}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      {/* Warehouse: show their purchase plans */}
+      {/* Warehouse: their purchase plans */}
       {dept === 'WAREHOUSE' && (
-        <div style={styles.card}>
-          <h3>My Purchase Plans</h3>
-          <table style={styles.table}>
-            <thead>
-              <tr>{['Material', 'Order', 'Required Qty', 'Available Stock', 'Shortfall', 'Supplier', 'Status'].map(h => <th key={h} style={styles.th}>{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {myPlans.map(p => (
-                <tr key={p.id}>
-                  <td style={styles.td}>{p.bomItem?.materialName}</td>
-                  <td style={styles.td}>{p.bomItem?.order?.orderNumber}</td>
-                  <td style={styles.td}>{p.bomItem?.requiredQty}</td>
-                  <td style={styles.td}>{p.availableStock}</td>
-                  <td style={styles.td}>{p.shortfall}</td>
-                  <td style={styles.td}>{p.supplierName || '-'}</td>
-                  <td style={styles.td}><span style={badge(p.status)}>{p.status}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="card">
+          <h3 className="card-title"><span className="card-title-icon">📑</span> My Purchase Plans</h3>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>{['Material', 'Order', 'Required Qty', 'Planned Qty', 'Supplier', 'Status', 'Created At'].map(h => <th key={h}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {myPlans.map(p => (
+                  <tr key={p.id}>
+                    <td>{p.bomItem?.materialName}</td>
+                    <td>{p.bomItem?.order?.orderNumber}</td>
+                    <td>{p.bomItem?.requiredQty}</td>
+                    <td>{p.plannedQty}</td>
+                    <td>{p.supplier || '—'}</td>
+                    <td><Badge s={p.status} /></td>
+                    <td>{p.createdAt?.substring(0, 16)}</td>
+                  </tr>
+                ))}
+                {myPlans.length === 0 && <tr className="empty-row"><td colSpan={7}>No plans created yet</td></tr>}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      {/* Purchase: show their raised purchase requests */}
+      {/* Purchase: their raised requests */}
       {dept === 'PURCHASE' && (
-        <div style={styles.card}>
-          <h3>My Purchase Requests</h3>
-          <table style={styles.table}>
-            <thead>
-              <tr>{['PR Number', 'Material', 'Order', 'Status', 'Finance Remarks', 'Last Updated'].map(h => <th key={h} style={styles.th}>{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {myRequests.map(r => (
-                <tr key={r.id}>
-                  <td style={styles.td}>{r.requestNumber}</td>
-                  <td style={styles.td}>{r.purchasePlan?.bomItem?.materialName}</td>
-                  <td style={styles.td}>{r.purchasePlan?.bomItem?.order?.orderNumber}</td>
-                  <td style={styles.td}><span style={badge(r.status)}>{r.status}</span></td>
-                  <td style={styles.td}>{r.financeRemarks || '-'}</td>
-                  <td style={styles.td}>{(r.reviewedAt || r.raisedAt)?.substring(0, 16)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="card">
+          <h3 className="card-title"><span className="card-title-icon">🎟</span> My Purchase Requests</h3>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>{['PR Number', 'Material', 'Order', 'Status', 'Finance Remarks', 'Last Updated'].map(h => <th key={h}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {myRequests.map(r => (
+                  <tr key={r.id} className={r.status === 'APPROVED' ? 'row-green' : r.status === 'REJECTED' ? 'row-red' : ''}>
+                    <td><strong>{r.requestNumber}</strong></td>
+                    <td>{r.purchasePlan?.bomItem?.materialName}</td>
+                    <td>{r.purchasePlan?.bomItem?.order?.orderNumber}</td>
+                    <td><Badge s={r.status} /></td>
+                    <td>{r.financeRemarks || '—'}</td>
+                    <td>{(r.reviewedAt || r.raisedAt)?.substring(0, 16)}</td>
+                  </tr>
+                ))}
+                {myRequests.length === 0 && <tr className="empty-row"><td colSpan={6}>No requests raised yet</td></tr>}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      {/* Finance: see all purchase requests to track approvals */}
+      {/* Finance: all requests across the system */}
       {dept === 'FINANCE' && (
-        <div style={styles.card}>
-          <h3>All Purchase Requests Status</h3>
-          <table style={styles.table}>
-            <thead>
-              <tr>{['PR Number', 'Material', 'Order', 'Raised By', 'Status', 'Finance Remarks', 'Last Updated'].map(h => <th key={h} style={styles.th}>{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {requests.map(r => (
-                <tr key={r.id}>
-                  <td style={styles.td}>{r.requestNumber}</td>
-                  <td style={styles.td}>{r.purchasePlan?.bomItem?.materialName}</td>
-                  <td style={styles.td}>{r.purchasePlan?.bomItem?.order?.orderNumber}</td>
-                  <td style={styles.td}>{r.raisedBy?.fullName || r.raisedBy?.email}</td>
-                  <td style={styles.td}><span style={badge(r.status)}>{r.status}</span></td>
-                  <td style={styles.td}>{r.financeRemarks || '-'}</td>
-                  <td style={styles.td}>{(r.reviewedAt || r.raisedAt)?.substring(0, 16)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="card">
+          <h3 className="card-title"><span className="card-title-icon">✅</span> All Purchase Requests</h3>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>{['PR Number', 'Material', 'Order', 'Raised By', 'Status', 'Finance Remarks', 'Last Updated'].map(h => <th key={h}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {requests.map(r => (
+                  <tr key={r.id} className={r.status === 'APPROVED' ? 'row-green' : r.status === 'REJECTED' ? 'row-red' : ''}>
+                    <td><strong>{r.requestNumber}</strong></td>
+                    <td>{r.purchasePlan?.bomItem?.materialName}</td>
+                    <td>{r.purchasePlan?.bomItem?.order?.orderNumber}</td>
+                    <td>{r.raisedBy?.fullName || r.raisedBy?.email}</td>
+                    <td><Badge s={r.status} /></td>
+                    <td>{r.financeRemarks || '—'}</td>
+                    <td>{(r.reviewedAt || r.raisedAt)?.substring(0, 16)}</td>
+                  </tr>
+                ))}
+                {requests.length === 0 && <tr className="empty-row"><td colSpan={7}>No requests found</td></tr>}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
   );
 }
-
-const badge = s => ({ padding: '2px 8px', borderRadius: 12, fontSize: 12, background: s === 'APPROVED' ? '#c8e6c9' : s === 'REJECTED' ? '#ffcdd2' : '#fff9c4', color: '#333', display: 'inline-block' });
-const styles = {
-  container: { padding: 32 },
-  heading: { color: '#1e3a5f', marginBottom: 8 },
-  deptBadge: { fontSize: 13, color: '#555', marginBottom: 20 },
-  summaryRow: { display: 'flex', gap: 20, marginBottom: 24 },
-  summaryCard: { flex: 1, background: '#fff', border: '1px solid #dce3ea', borderRadius: 8, padding: 20 },
-  summaryLabel: { fontSize: 13, color: '#666', marginBottom: 4 },
-  summaryCount: { fontSize: 32, fontWeight: 700, color: '#1e3a5f', marginBottom: 8 },
-  summaryItem: { fontSize: 13, marginBottom: 4 },
-  card: { background: '#fff', border: '1px solid #dce3ea', borderRadius: 8, padding: 24, marginBottom: 24 },
-  table: { width: '100%', borderCollapse: 'collapse' },
-  th: { background: '#f5f7fa', padding: '8px 12px', textAlign: 'left', fontSize: 13, borderBottom: '1px solid #e0e0e0' },
-  td: { padding: '8px 12px', fontSize: 13, borderBottom: '1px solid #f0f0f0' },
-};
